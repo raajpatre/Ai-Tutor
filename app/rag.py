@@ -23,7 +23,7 @@ def answer(question, chunks, vectors):
 
     used = [(i, s) for i, s in hits if s >= C.MIN_SIM * 0.8]
     context = "\n\n".join(
-        f"[p.{chunks[i]['pages']} | {chunks[i]['section']}]\n{chunks[i]['text']}"
+        f"[p.{', '.join(map(str, chunks[i]['pages']))} | {chunks[i]['section']}]\n{chunks[i]['text']}"
         for i, _ in used
     )
     text = llm.chat(SYSTEM, f"CONTEXT:\n{context}\n\nQUESTION: {question}\n\nANSWER:")
